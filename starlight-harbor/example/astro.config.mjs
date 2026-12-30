@@ -14,7 +14,13 @@ export default defineConfig({
       description: 'A git client for people and coding agents.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rslib/rgit' }],
       editLink: { baseUrl: 'https://github.com/rslib/misc/edit/trunk/starlight-harbor/example/' },
-      plugins: [harborTheme({ org: 'rslib', version: process.env.DOCS_VERSION })],
+      plugins: [
+        harborTheme({
+          org: 'rslib',
+          version: process.env.DOCS_VERSION,
+          icons: { 'Get started': 'download', Guides: 'open-book', Reference: 'window' },
+        }),
+      ],
       sidebar: [
         { label: 'Get started', items: ['getting-started'] },
         { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },

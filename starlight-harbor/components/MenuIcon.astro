@@ -1,0 +1,20 @@
+---
+interface Props {
+  /** Place of the group in the menu, from 1. */
+  place: number;
+  name: string;
+}
+
+// Starlight's group markup has no slot for an icon, so CSS draws the svg as a mask.
+const svg = (await Astro.slots.render('default')).trim().replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+if (/<svg[^>]*>\s*<\/svg>/.test(svg)) {
+  throw new Error(`Starlight has no icon named "${Astro.props.name}" (Harbor option "icons").`);
+}
+const group = `.sidebar-content .top-level > li:nth-child(${Astro.props.place})`;
+const css = `@layer harbor {
+${group} { --hb-icon: url("data:image/svg+xml,${encodeURIComponent(svg)}"); }
+${group} > details > summary .group-label::before { display: block; }
+}`;
+---
+
+<style is:inline set:html={css}></style>

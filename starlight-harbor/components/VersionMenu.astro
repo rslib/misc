@@ -18,6 +18,9 @@ const label = versionLabel(version);
   {/* The button stays disabled, as plain text, until the list of versions loads. */}
   <button type="button" popovertarget="harbor-version-menu" disabled>
     <span class="sr-only">Version</span>
+    <svg class="hb-tag" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path d="M4 3h8.2a2 2 0 0 1 1.4.6l7.3 7.3a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0l-7.3-7.3A2 2 0 0 1 3 12.2V4a1 1 0 0 1 1-1Zm3.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor" fill-rule="evenodd"></path>
+    </svg>
     {label}
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
       <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path>

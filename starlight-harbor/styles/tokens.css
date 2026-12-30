@@ -40,7 +40,7 @@
     --sl-color-text-invert: var(--sl-color-black);
     --sl-color-bg: var(--sl-color-black);
     --sl-color-bg-nav: #081526;
-    --sl-color-bg-sidebar: #172842;
+    --sl-color-bg-sidebar: var(--sl-color-bg);
     --sl-color-bg-inline-code: transparent;
     --sl-color-hairline-light: var(--sl-color-gray-5);
     --sl-color-hairline: var(--sl-color-gray-5);
@@ -53,7 +53,7 @@
 
     /* The header and the code blocks stay navy in both modes. */
     --hb-console: #081526;
-    --hb-console-bar: #14263f;
+    --hb-console-bar: #1b3150;
     --hb-on-navy: #f3f8ff;
     --hb-note: #aec6e8;
     --hb-mark: #97cbff;
@@ -76,7 +76,7 @@
     --sl-nav-height: 4rem;
     --sl-nav-pad-y: 0.5rem;
     --sl-menu-button-size: 2.75rem;
-    --sl-sidebar-width: 19.375rem;
+    --sl-sidebar-width: 18rem;
     --sl-content-width: 44.375rem;
 
     --hb-radius: 0.5rem;
@@ -116,27 +116,24 @@
 
     --sl-color-text-invert: var(--sl-color-black);
     --sl-color-bg-nav: #112744;
-    --sl-color-bg-sidebar: #f0f5fc;
+    --sl-color-bg-sidebar: var(--sl-color-bg);
     --sl-color-bg-inline-code: transparent;
     --sl-color-hairline-light: var(--sl-color-gray-5);
     --sl-color-hairline: var(--sl-color-gray-5);
     --sl-color-hairline-shade: var(--sl-color-gray-5);
     --sl-color-backdrop-overlay: rgb(16 35 63 / 0.45);
 
-    --hb-selected: #d9e7ff;
+    --hb-selected: #e3edff;
     --hb-shade: #e8f1ff;
     --hb-bar-field: #263f60;
     --hb-console: #112744;
-    --hb-console-bar: #1c3557;
+    --hb-console-bar: #263c5a;
   }
 
   @media (min-width: 50em) {
     :root {
-      --sl-text-body: 1.125rem;
-      --sl-text-h1: 2.875rem;
-      --sl-text-h2: 1.75rem;
-      --sl-text-h3: 1.3125rem;
-      --sl-nav-height: 4.5rem;
+      --sl-text-h1: 2.5rem;
+      --sl-text-h2: 1.625rem;
     }
   }
 
