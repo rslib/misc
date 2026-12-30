@@ -1,11 +1,16 @@
 ---
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
 import { org, version } from 'virtual:starlight-theme-harbor/options';
+import { firstDocsPage } from '../docs-link.ts';
 import VersionMenu from './VersionMenu.astro';
+
+const { sidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const docs = firstDocsPage(sidebar, siteTitleHref);
 ---
 
 <div class="hb-title">
   {org && <span class="hb-org" translate="no">{org}<span aria-hidden="true">/</span></span>}
   <Default />
   {version && <VersionMenu version={version} />}
+  {docs && <a class="hb-docs" href={docs}>Docs</a>}
 </div>
