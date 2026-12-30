@@ -44,6 +44,7 @@ export default defineConfig({
 ```
 
 The site title shows as `rslib / rgit`.
+The `Docs` link beside it opens the first page of your menu, but not the home page or a link to another site.
 The header is navy in light and dark mode, so pick a `logo` that is clear on navy.
 Your own `customCss` loads after the theme, so you can change any `--sl-*` or `--hb-*` token there.
 

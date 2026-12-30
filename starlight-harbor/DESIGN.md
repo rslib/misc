@@ -12,7 +12,7 @@ The page must look calm and make that quick.
 
 A navy header and navy command boxes stand on a white page.
 Everything else is flat, with thin lines in place of colored panels.
-The header holds the project, the version and the search, because a reader checks those first.
+The header holds the project, the version, a link to the docs and the search, because a reader checks those first.
 Navy inside the page always means something to run or to read as code.
 
 ## Layout
@@ -24,7 +24,9 @@ Navy inside the page always means something to run or to read as code.
   Below 800px the site menu moves behind a button.
 - The text column is 44.375rem wide.
 - The site title and the menu icons start on one line.
-  The search box and the page text start on another.
+- The search box is on the right of the header, so it stays in one place on every page.
+- The `Docs` link opens the first page of the menu, because a home page has no menu to show the way.
+  On a phone it hides where the menu button shows.
 - Pages in a menu group hang from a line under the group icon.
 - Short facts of one kind share one box with lines between them, not a card each.
   The page links and the cards both do this.
