@@ -14,8 +14,8 @@
     justify-content: flex-start;
   }
 
-  [data-has-hero] .hero h1 {
-    font-size: clamp(2.5rem, 1.75rem + 3.2vw, 3.875rem);
+  [data-has-hero] .hero h1#_top {
+    font-size: clamp(2.5rem, 1.75rem + 2vw, 3.25rem);
     letter-spacing: -0.035em;
     line-height: 1.15;
   }

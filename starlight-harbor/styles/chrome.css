@@ -237,11 +237,12 @@
   }
 
   .sidebar-content {
-    padding: 1.75rem 1rem 1.5rem;
+    /* The link padding is taken off, so the labels line up with the site title. */
+    padding: 2.25rem calc(var(--sl-nav-pad-x) - 0.75rem) 1.5rem;
   }
 
   .sidebar-content .top-level > li + li {
-    margin-top: 1.125rem;
+    margin-top: 1rem;
   }
 
   .sidebar-content summary {
@@ -339,9 +340,12 @@
   }
 
   footer .meta a {
-    color: var(--sl-color-text-accent);
-    font-size: 1rem;
-    font-weight: 600;
+    color: var(--sl-color-gray-3);
+    font-size: 0.9375rem;
+  }
+
+  footer .meta a:hover {
+    color: var(--sl-color-white);
   }
 
   .pagination-links {
@@ -404,7 +408,7 @@
 
     site-search button[data-open-modal] {
       max-width: 25rem;
-      height: 2.75rem;
+      height: 2.5rem;
       background-color: var(--hb-bar-field);
       font-size: 1rem;
     }
@@ -432,6 +436,17 @@
       clip: auto;
       clip-path: none;
       font-size: 0.9375rem;
+    }
+
+    :is(starlight-theme-select, starlight-lang-select) select {
+      font-size: 0.9375rem;
+    }
+
+    @supports (field-sizing: content) {
+      :is(starlight-theme-select, starlight-lang-select) select {
+        field-sizing: content;
+        width: auto;
+      }
     }
 
     .sidebar-content summary,
