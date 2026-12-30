@@ -21,7 +21,7 @@
 
   .content-panel + .content-panel {
     border-top: 0;
-    padding-top: 0.875rem;
+    padding-top: 1rem;
   }
 
   /* The first paragraph says what the page is for, so it reads as the lead. */
@@ -95,6 +95,17 @@
     border-radius: var(--hb-radius);
     padding: 1rem 1.25rem;
     color: var(--sl-color-text);
+  }
+
+  /* A tip is a kind of note. Only a caution and a danger get a color of their own. */
+  .starlight-aside--tip {
+    --sl-color-asides-text-accent: var(--sl-color-blue-high);
+    background-color: var(--sl-color-blue-low);
+  }
+
+  /* Starlight's default rocket. Any other icon that a page picks still shows. */
+  .starlight-aside--tip .starlight-aside__icon:has(> path[d^='M1.44 8.855v-.001']) {
+    display: none;
   }
 
   .starlight-aside--caution {

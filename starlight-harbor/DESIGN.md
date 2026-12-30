@@ -22,6 +22,8 @@ Navy inside the page always means something to run or to read as code.
 - Below 1152px the page contents move to a bar at the top.
   Below 800px the site menu moves behind a button.
 - The text column is 44.375rem wide.
+- The site title and the menu labels start on one line.
+  The search box and the page text start on another.
 
 ## Palette
 
@@ -34,8 +36,10 @@ Navy inside the page always means something to run or to read as code.
 | Body text             | `#32445e` | `#d6e0f2` |
 | Accent                | `#174fba` | `#9cc4ff` |
 
-Blue marks links, focus, the current place and the nightly notice.
-Yellow marks an older release and a caution.
+Blue marks links, focus, the current place, notes, tips and the nightly notice.
+Yellow marks an older release and a caution, and red marks a danger.
+A new color needs a new meaning, so a tip shares the blue of a note.
+A tip has no icon unless the page picks one, and a rocket never shows because it is Starlight's default.
 Text passes WCAG AA (4.5:1) in both modes.
 
 Code uses the Night Owl theme in both modes, because command boxes are always navy.
