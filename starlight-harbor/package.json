@@ -1,0 +1,32 @@
+{
+  "name": "starlight-theme-harbor",
+  "version": "0.0.1",
+  "description": "The Harbor Starlight theme for rslib project docs, with a version menu",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*"
+  },
+  "files": [
+    "components",
+    "styles",
+    "*.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": [
+    "starlight",
+    "starlight-theme",
+    "withastro"
+  ],
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.42.0"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/openmono": "^6.0.1"
+  }
+}

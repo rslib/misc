@@ -1,0 +1,23 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default />
+
+{/* Inlined so that the menu does not jump after the first paint. */}
+<script is:inline>
+  (() => {
+    const pane = document.getElementById('starlight__sidebar');
+    const current = pane?.querySelector('[aria-current="page"]');
+    if (!pane || !current) return;
+    const showCurrent = () => {
+      const link = current.getBoundingClientRect();
+      const box = pane.getBoundingClientRect();
+      if (link.top >= box.top && link.bottom <= box.bottom) return;
+      pane.scrollTop += link.top - box.top - box.height / 3;
+    };
+    showCurrent();
+    // On a phone the menu has no size until it opens.
+    pane.addEventListener('toggle', showCurrent);
+  })();
+</script>
