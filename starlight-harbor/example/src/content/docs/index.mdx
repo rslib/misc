@@ -13,23 +13,22 @@ hero:
       variant: secondary
 ---
 
-import { Card, CardGrid, Code, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Card, CardGrid, Code } from '@astrojs/starlight/components';
 
-<Tabs>
-<TabItem label="In your shell">
-
-<Code
-  lang="console"
-  code={`$ rgit status
+<CardGrid>
+  <Card title="You run it" icon="laptop">
+    <Code
+      lang="console"
+      code={`$ rgit status
 On branch main
 Changes not staged for commit:
 \tmodified:   README.md
 
-no changes added to commit (use "git add" and/or "git commit -a")`}
-/>
-
-</TabItem>
-<TabItem label="Under an agent">
+no changes added to commit
+(use "git add" and/or "git commit -a")`}
+    />
+  </Card>
+  <Card title="Your agent runs it" icon="puzzle">
 
 ```console
 $ rgit status
@@ -42,20 +41,21 @@ help[2]:
   Run `rgit stage <path>` to stage a file
 ```
 
-</TabItem>
-</Tabs>
+  </Card>
+</CardGrid>
 
 <CardGrid>
-  <Card title="Type rgit where you type git">
-    The commands and flags are git's. Plain `status`, `diff` and `log` print the same text.
+  <Card title="Type rgit for git" icon="window">
+    The commands and flags are git's.
+    Plain `status`, `diff` and `log` print the same text.
   </Card>
-  <Card title="Agents get TOON">
+  <Card title="Agents get TOON" icon="list-format">
     Short structured lines that end with the next useful commands.
   </Card>
-  <Card title="Open the TUI">
+  <Card title="Open the TUI" icon="desktop">
     Run `rgit` with no arguments for a magit-style view of the repository.
   </Card>
-  <Card title="Undo anything">
+  <Card title="Undo anything" icon="clock">
     Every operation goes into the op-log, so `rgit undo` can step back.
   </Card>
 </CardGrid>
