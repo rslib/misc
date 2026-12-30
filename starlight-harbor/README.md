@@ -47,6 +47,37 @@ The site title shows as `rslib / rgit`.
 The header is navy in light and dark mode, so pick a `logo` that is clear on navy.
 Your own `customCss` loads after the theme, so you can change any `--sl-*` or `--hb-*` token there.
 
+## Add icons to the menu
+
+Give a top menu group an icon by its label:
+
+```js
+harborTheme({
+  icons: { 'Get started': 'download', Guides: 'open-book' },
+}),
+```
+
+The names are from [Starlight's icon list](https://starlight.astro.build/reference/icons/).
+On a site with many languages, add the label of each language.
+When a group's icon is not in the list, the build stops.
+
+## Put cards side by side
+
+Starlight's `<CardGrid>` joins its cards into one box with thin lines between them.
+Use it for a few short facts of the same kind:
+
+```mdx
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Skill" icon="open-book">Tells the agent how to use rgit.</Card>
+  <Card title="Tools" icon="setting">Gives the agent its own tools.</Card>
+</CardGrid>
+```
+
+When each card holds only a code block, the box is navy, so a reader can compare two outputs.
+The home page of the example does this.
+
 ## Show commands
 
 Add the word `commands` to a shell block to give each line its own copy button.

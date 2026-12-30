@@ -1,7 +1,15 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { icons } from 'virtual:starlight-theme-harbor/options';
+import MenuIcon from './MenuIcon.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
 ---
 
+{sidebar.map(({ type, label }, index) => type === 'group' && Object.hasOwn(icons, label) && (
+  <MenuIcon place={index + 1} name={icons[label]}><Icon name={icons[label]} /></MenuIcon>
+))}
 <Default />
 
 {/* Inlined so that the menu does not jump after the first paint. */}

@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import EditLink from 'virtual:starlight/components/EditLink';
+
+const { toc, editUrl } = Astro.locals.starlightRoute;
+---
+
+<Default />
+{/* The footer shows its own edit link where there is no room for this column. */}
+{toc && editUrl && <div class="hb-edit sl-hidden lg:sl-block"><EditLink /></div>}

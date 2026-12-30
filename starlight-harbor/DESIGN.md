@@ -10,7 +10,8 @@ The page must look calm and make that quick.
 
 ## The idea
 
-A navy header and navy command boxes frame a white page.
+A navy header and navy command boxes stand on a white page.
+Everything else is flat, with thin lines in place of colored panels.
 The header holds the project, the version and the search, because a reader checks those first.
 Navy inside the page always means something to run or to read as code.
 
@@ -22,15 +23,19 @@ Navy inside the page always means something to run or to read as code.
 - Below 1152px the page contents move to a bar at the top.
   Below 800px the site menu moves behind a button.
 - The text column is 44.375rem wide.
-- The site title and the menu labels start on one line.
+- The site title and the menu icons start on one line.
   The search box and the page text start on another.
+- Pages in a menu group hang from a line under the group icon.
+- Short facts of one kind share one box with lines between them, not a card each.
+  The page links and the cards both do this.
+- The edit link is under the page contents, or at the end of the page when there is no room.
 
 ## Palette
 
 | Role                  | Light     | Dark      |
 | --------------------- | --------- | --------- |
 | Page                  | `#ffffff` | `#111d30` |
-| Site menu             | `#f0f5fc` | `#172842` |
+| Lines                 | `#d6e1f0` | `#344b68` |
 | Header, command boxes | `#112744` | `#081526` |
 | Headings              | `#10233f` | `#f0f5fe` |
 | Body text             | `#32445e` | `#d6e0f2` |
@@ -64,7 +69,7 @@ Ligatures are off in code, so `--flag` shows as the two dashes that a reader typ
 ## How it is built
 
 The theme is a Starlight plugin.
-It adds its CSS files to `customCss`, sets the Expressive Code options and overrides `SiteTitle`, `Banner`, `PageTitle` and `Sidebar`.
+It adds its CSS files to `customCss`, sets the Expressive Code options and overrides `SiteTitle`, `Banner`, `PageTitle`, `Sidebar` and `PageSidebar`.
 All theme rules sit in the `harbor` cascade layer, which comes after Starlight's layers.
 A site's own CSS has no layer, so it always wins over the theme.
 

@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import type { StarlightPlugin } from '@astrojs/starlight/types';
+import type { StarlightIcon, StarlightPlugin, StarlightUserConfig } from '@astrojs/starlight/types';
 import { COMMANDS_PLUGIN, commandsPlugin } from './commands.ts';
 
 export interface HarborOptions {
@@ -9,6 +9,8 @@ export interface HarborOptions {
   version?: string;
   /** Where the site serves the list of versions. Defaults to `/versions.json`. */
   versionsUrl?: string;
+  /** Starlight icon for each top menu group, by the group label, such as `{ Guides: 'open-book' }`. */
+  icons?: Record<string, StarlightIcon>;
 }
 
 const styles = ['fonts', 'tokens', 'chrome', 'content', 'code', 'home'].map(
@@ -20,6 +22,7 @@ const components = {
   Banner: 'starlight-theme-harbor/components/Banner.astro',
   PageTitle: 'starlight-theme-harbor/components/PageTitle.astro',
   Sidebar: 'starlight-theme-harbor/components/Sidebar.astro',
+  PageSidebar: 'starlight-theme-harbor/components/PageSidebar.astro',
 };
 
 const OPTIONS_MODULE = 'virtual:starlight-theme-harbor/options';
@@ -36,6 +39,11 @@ export default function harborTheme(options: HarborOptions = {}): StarlightPlugi
           if (config.components && name in config.components) {
             logger.warn(`Keeping your ${name} override, so the Harbor ${name} is not shown.`);
           }
+        }
+
+        const labels = menuLabels(config.sidebar);
+        for (const label of Object.keys(options.icons ?? {})) {
+          if (labels && !labels.has(label)) logger.warn(`No top menu group is named "${label}", so its icon is not shown.`);
         }
 
         updateConfig({
@@ -111,8 +119,18 @@ export default function harborTheme(options: HarborOptions = {}): StarlightPlugi
   };
 }
 
-function optionsModule({ org, version, versionsUrl = '/versions.json' }: HarborOptions): string {
-  return Object.entries({ org, version, versionsUrl })
+/** Labels of the top menu groups, or `undefined` when Starlight makes some of them from folder names. */
+export function menuLabels(sidebar: StarlightUserConfig['sidebar']): Set<string> | undefined {
+  if (!sidebar || sidebar.some((item) => typeof item === 'object' && 'autogenerate' in item)) return undefined;
+  return new Set(
+    sidebar.flatMap((item) =>
+      typeof item === 'object' && 'items' in item ? [item.label, ...Object.values(item.translations ?? {})] : [],
+    ),
+  );
+}
+
+function optionsModule({ org, version, versionsUrl = '/versions.json', icons = {} }: HarborOptions): string {
+  return Object.entries({ org, version, versionsUrl, icons })
     .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
     .join('\n');
 }
