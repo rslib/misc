@@ -1,0 +1,21 @@
+---
+const { entry, sidebar } = Astro.locals.starlightRoute;
+
+type Entry = (typeof sidebar)[number];
+
+function groupsAbove(entries: Entry[]): string[] | undefined {
+  for (const item of entries) {
+    if (item.type === 'link') {
+      if (item.isCurrent) return [];
+      continue;
+    }
+    const below = groupsAbove(item.entries);
+    if (below) return [item.label, ...below];
+  }
+}
+
+const groups = groupsAbove(sidebar) ?? [];
+---
+
+{groups.length > 0 && <p class="hb-groups" data-pagefind-ignore>{groups.join(' / ')}</p>}
+<h1 id="_top">{entry.data.title}</h1>

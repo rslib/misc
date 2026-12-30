@@ -1,0 +1,79 @@
+---
+import { versionsUrl } from 'virtual:starlight-theme-harbor/options';
+import { versionLabel } from '../versions.ts';
+
+interface Props {
+  version: string;
+}
+
+const { version } = Astro.props;
+const label = versionLabel(version);
+---
+
+<harbor-versions
+  data-version={version}
+  data-versions-url={versionsUrl}
+  data-base={import.meta.env.BASE_URL}
+>
+  {/* The button stays disabled, as plain text, until the list of versions loads. */}
+  <button type="button" popovertarget="harbor-version-menu" disabled>
+    <span class="sr-only">Version</span>
+    {label}
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </svg>
+  </button>
+  <nav id="harbor-version-menu" popover aria-label="Versions"><ul></ul></nav>
+  <template>
+    <li><a><b></b><span></span></a></li>
+  </template>
+</harbor-versions>
+
+<script>
+  import { linkToVersion, loadVersions } from '../client.ts';
+  import { versionLabel, type VersionKind } from '../versions.ts';
+
+  const notes: Record<VersionKind, string> = {
+    stable: 'Stable',
+    nightly: 'Built from trunk',
+    older: 'Older release',
+  };
+
+  class HarborVersions extends HTMLElement {
+    async connectedCallback() {
+      const { version: current, versionsUrl = '', base = '/' } = this.dataset;
+      const button = this.querySelector('button')!;
+      const menu = this.querySelector<HTMLElement>('[popover]')!;
+      const list = menu.querySelector('ul')!;
+      const item = this.querySelector('template')!.content;
+      if (list.childElementCount > 0) return;
+
+      let versions;
+      try {
+        ({ versions } = await loadVersions(versionsUrl));
+      } catch (error) {
+        console.warn('No version menu:', error);
+        return;
+      }
+
+      for (const version of versions) {
+        const row = item.cloneNode(true) as DocumentFragment;
+        const link = row.querySelector('a')!;
+        link.querySelector('b')!.textContent = versionLabel(version.name);
+        link.querySelector('span')!.textContent = notes[version.kind];
+        linkToVersion(link, version, base);
+        if (version.name === current) link.setAttribute('aria-current', 'true');
+        list.append(row);
+      }
+      if (versions.length === 0) return;
+
+      menu.addEventListener('beforetoggle', () => {
+        const { left, bottom } = button.getBoundingClientRect();
+        menu.style.setProperty('--hb-menu-left', `${left}px`);
+        menu.style.top = `${bottom + 8}px`;
+      });
+      button.disabled = false;
+    }
+  }
+  customElements.define('harbor-versions', HarborVersions);
+</script>

@@ -1,0 +1,61 @@
+---
+import { versionsUrl } from 'virtual:starlight-theme-harbor/options';
+import { NIGHTLY } from '../versions.ts';
+
+interface Props {
+  version: string;
+}
+
+const { version } = Astro.props;
+const isNightly = version === NIGHTLY;
+---
+
+<harbor-notice
+  data-version={version}
+  data-versions-url={versionsUrl}
+  data-base={import.meta.env.BASE_URL}
+  data-pagefind-ignore
+>
+  <p class="hb-nightly" data-notice="nightly" hidden={!isNightly}>
+    <span><b>Nightly</b> These docs follow trunk. Commands can change before release.</span>
+    <a hidden></a>
+  </p>
+  <p class="hb-nightly" data-notice="unreleased" hidden>
+    <span><b>Nightly</b> This project has no stable release yet. These docs follow trunk.</span>
+  </p>
+  <p class="hb-older" data-notice="older" hidden>
+    <span><b>Older release</b> You are reading the docs for {version}.</span>
+    <a hidden></a>
+  </p>
+</harbor-notice>
+
+<script>
+  import { linkToVersion, loadVersions } from '../client.ts';
+  import { NIGHTLY } from '../versions.ts';
+
+  class HarborNotice extends HTMLElement {
+    async connectedCallback() {
+      const { version, versionsUrl = '', base = '/' } = this.dataset;
+      let stable;
+      try {
+        ({ stable } = await loadVersions(versionsUrl));
+      } catch {
+        // The version menu already reports the problem.
+        return;
+      }
+
+      const isNightly = version === NIGHTLY;
+      const isOlder = !isNightly && stable !== undefined && stable.name !== version;
+      const notice = isNightly ? (stable ? 'nightly' : 'unreleased') : isOlder ? 'older' : undefined;
+      for (const element of this.querySelectorAll<HTMLElement>('[data-notice]')) {
+        element.hidden = element.dataset.notice !== notice;
+        const link = element.querySelector('a');
+        if (element.hidden || !link || !stable) continue;
+        link.textContent = `View stable ${stable.name}`;
+        linkToVersion(link, stable, base);
+        link.hidden = false;
+      }
+    }
+  }
+  customElements.define('harbor-notice', HarborNotice);
+</script>

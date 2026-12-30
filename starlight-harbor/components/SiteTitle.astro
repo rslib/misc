@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import { org, version } from 'virtual:starlight-theme-harbor/options';
+import VersionMenu from './VersionMenu.astro';
+---
+
+<div class="hb-title">
+  {org && <span class="hb-org" translate="no">{org}<span aria-hidden="true">/</span></span>}
+  <Default />
+  {version && <VersionMenu version={version} />}
+</div>

@@ -1,0 +1,95 @@
+@layer harbor {
+  /* An untitled terminal needs no title bar. */
+  .expressive-code .frame.is-terminal:not(.has-title) .header {
+    display: none;
+  }
+
+  .expressive-code .frame.is-terminal:not(.has-title) pre {
+    border-radius: var(--hb-radius);
+  }
+
+  .expressive-code .hb-first {
+    display: flex;
+    align-items: center;
+  }
+
+  .expressive-code .hb-first .code {
+    flex: 1;
+    padding-inline-end: 1rem;
+    color: var(--hb-on-navy);
+    font-weight: 600;
+  }
+
+  .expressive-code .hb-command:not(.hb-first) .code :where(span) {
+    color: var(--hb-on-navy);
+    font-weight: 600;
+  }
+
+  .expressive-code .hb-text::before {
+    content: '$ ';
+    color: var(--hb-mark);
+  }
+
+  /* Sticky, so the button stays in view when long output scrolls sideways. */
+  .expressive-code .hb-first .copy {
+    position: sticky;
+    inset: auto;
+    inset-inline-end: 0.625rem;
+    flex: none;
+    margin-inline-end: 0.625rem;
+  }
+
+  .expressive-code .hb-first .copy button {
+    margin: 0;
+    opacity: 1;
+  }
+
+  .expressive-code .hb-console .hb-first {
+    margin-block: -0.375rem 0.125rem;
+  }
+
+  .expressive-code .hb-console .ec-line:not(.hb-command) + .hb-first {
+    margin-top: 0.625rem;
+  }
+
+  .expressive-code .hb-rows pre > code {
+    width: 100%;
+    min-width: 0;
+    padding-block: 0.25rem;
+  }
+
+  .expressive-code .hb-rows .hb-first {
+    padding-block: 0.4375rem;
+  }
+
+  .expressive-code .hb-rows .hb-first ~ .hb-first {
+    border-top: 1px solid var(--hb-console-bar);
+  }
+
+  .expressive-code .hb-rows .hb-first .code {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    min-width: 0;
+  }
+
+  .expressive-code .hb-rows .hb-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .expressive-code .hb-note {
+    color: var(--hb-note);
+    font-family: var(--sl-font);
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  @media (max-width: 49.99rem) {
+    .expressive-code .hb-rows .hb-first .code {
+      flex-direction: column-reverse;
+      flex-wrap: nowrap;
+    }
+  }
+}

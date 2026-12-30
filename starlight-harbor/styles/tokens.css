@@ -1,0 +1,169 @@
+/* Theme rules sit in a layer after Starlight, so they win without specificity tricks
+   and any unlayered site CSS still wins over the theme. */
+@layer starlight, harbor;
+
+@layer harbor {
+  :root,
+  ::backdrop {
+    --sl-color-white: #f0f5fe;
+    --sl-color-gray-1: #d6e0f2;
+    --sl-color-gray-2: #d6e0f2;
+    --sl-color-gray-3: #abbfd9;
+    --sl-color-gray-4: #6d84a3;
+    --sl-color-gray-5: #344b68;
+    --sl-color-gray-6: #1f3553;
+    --sl-color-black: #111d30;
+
+    --sl-color-accent-low: #233f66;
+    --sl-color-accent: #9cc4ff;
+    --sl-color-accent-high: #d3e4ff;
+
+    /* Starlight maps asides and badges to these: note, tip, caution, danger, success. */
+    --sl-color-blue-low: #1d3557;
+    --sl-color-blue: #9cc4ff;
+    --sl-color-blue-high: #c4dcff;
+    --sl-color-purple-low: #302c55;
+    --sl-color-purple: #c3b5ff;
+    --sl-color-purple-high: #ddd5ff;
+    --sl-color-orange-low: #392f22;
+    --sl-color-orange: #ffda96;
+    --sl-color-orange-high: #ffda96;
+    --sl-color-red-low: #46252c;
+    --sl-color-red: #ffaeb2;
+    --sl-color-red-high: #ffc9cc;
+    --sl-color-green-low: #173c34;
+    --sl-color-green: #8fd9ba;
+    --sl-color-green-high: #b7ebd5;
+
+    --sl-color-text: var(--sl-color-gray-1);
+    --sl-color-text-accent: var(--sl-color-accent);
+    --sl-color-text-invert: var(--sl-color-black);
+    --sl-color-bg: var(--sl-color-black);
+    --sl-color-bg-nav: #081526;
+    --sl-color-bg-sidebar: #172842;
+    --sl-color-bg-inline-code: transparent;
+    --sl-color-hairline-light: var(--sl-color-gray-5);
+    --sl-color-hairline: var(--sl-color-gray-5);
+    --sl-color-hairline-shade: var(--sl-color-gray-5);
+    --sl-color-backdrop-overlay: rgb(4 12 24 / 0.7);
+
+    --hb-selected: #233f66;
+    --hb-shade: #1f3553;
+    --hb-bar-field: #203450;
+
+    /* The header and the code blocks stay navy in both modes. */
+    --hb-console: #081526;
+    --hb-console-bar: #14263f;
+    --hb-on-navy: #f3f8ff;
+    --hb-note: #aec6e8;
+    --hb-mark: #97cbff;
+
+    --sl-font: 'IBM Plex Sans', var(--sl-font-system);
+    --sl-font-mono: 'OpenMono', var(--sl-font-system-mono);
+
+    --sl-text-body: 1.0625rem;
+    --sl-text-code: 0.9375rem;
+    --sl-text-code-sm: 0.875rem;
+    --sl-line-height: 1.55;
+    --sl-line-height-headings: 1.25;
+
+    --sl-text-h1: 2.125rem;
+    --sl-text-h2: 1.5rem;
+    --sl-text-h3: 1.25rem;
+    --sl-text-h4: 1.125rem;
+    --sl-text-h5: 1rem;
+
+    --sl-nav-height: 4rem;
+    --sl-nav-pad-y: 0.5rem;
+    --sl-menu-button-size: 2.75rem;
+    --sl-sidebar-width: 19.375rem;
+    --sl-content-width: 44.375rem;
+
+    --hb-radius: 0.5rem;
+  }
+
+  :root[data-theme='light'],
+  [data-theme='light'] ::backdrop {
+    --sl-color-white: #10233f;
+    --sl-color-gray-1: #32445e;
+    --sl-color-gray-2: #32445e;
+    --sl-color-gray-3: #52657e;
+    --sl-color-gray-4: #7d90aa;
+    --sl-color-gray-5: #d6e1f0;
+    --sl-color-gray-6: #e8f1ff;
+    --sl-color-gray-7: #f0f5fc;
+    --sl-color-black: #ffffff;
+
+    --sl-color-accent-low: #d9e7ff;
+    --sl-color-accent: #174fba;
+    --sl-color-accent-high: #10387f;
+
+    --sl-color-blue-low: #e8f1ff;
+    --sl-color-blue: #174fba;
+    --sl-color-blue-high: #174fba;
+    --sl-color-purple-low: #f0ecff;
+    --sl-color-purple: #5b3fb5;
+    --sl-color-purple-high: #4b3399;
+    --sl-color-orange-low: #fff4d9;
+    --sl-color-orange: #714709;
+    --sl-color-orange-high: #714709;
+    --sl-color-red-low: #ffeceb;
+    --sl-color-red: #a3242b;
+    --sl-color-red-high: #8d1d24;
+    --sl-color-green-low: #e2f5ec;
+    --sl-color-green: #13694a;
+    --sl-color-green-high: #0f573d;
+
+    --sl-color-text-invert: var(--sl-color-black);
+    --sl-color-bg-nav: #112744;
+    --sl-color-bg-sidebar: #f0f5fc;
+    --sl-color-bg-inline-code: transparent;
+    --sl-color-hairline-light: var(--sl-color-gray-5);
+    --sl-color-hairline: var(--sl-color-gray-5);
+    --sl-color-hairline-shade: var(--sl-color-gray-5);
+    --sl-color-backdrop-overlay: rgb(16 35 63 / 0.45);
+
+    --hb-selected: #d9e7ff;
+    --hb-shade: #e8f1ff;
+    --hb-bar-field: #263f60;
+    --hb-console: #112744;
+    --hb-console-bar: #1c3557;
+  }
+
+  @media (min-width: 50em) {
+    :root {
+      --sl-text-body: 1.125rem;
+      --sl-text-h1: 2.875rem;
+      --sl-text-h2: 1.75rem;
+      --sl-text-h3: 1.3125rem;
+      --sl-nav-height: 4.5rem;
+      --sl-nav-pad-x: 2rem;
+    }
+  }
+
+  body {
+    font-size: var(--sl-text-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    /* Keep `--flag` as two dashes, so a reader sees what to type. */
+    font-variant-ligatures: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
