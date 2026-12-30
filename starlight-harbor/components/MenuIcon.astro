@@ -1,4 +1,6 @@
 ---
+import { standaloneSvg } from '../icons.ts';
+
 interface Props {
   /** Place of the group in the menu, from 1. */
   place: number;
@@ -6,7 +8,7 @@ interface Props {
 }
 
 // Starlight's group markup has no slot for an icon, so CSS draws the svg as a mask.
-const svg = (await Astro.slots.render('default')).trim().replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+const svg = standaloneSvg((await Astro.slots.render('default')).trim());
 if (/<svg[^>]*>\s*<\/svg>/.test(svg)) {
   throw new Error(`Starlight has no icon named "${Astro.props.name}" (Harbor option "icons").`);
 }
